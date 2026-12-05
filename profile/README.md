@@ -34,7 +34,7 @@ func main() {
 |---|---|
 | [goichi](https://github.com/goichi-dev/goichi) | The framework |
 | [goichi-examples](https://github.com/goichi-dev/goichi-examples) | Runnable examples, one per protocol, plus every protocol on one port |
-| [goichi-bench](https://github.com/goichi-dev/goichi-bench) | REST benchmark against fiber, gin, echo, chi and atreugo, and the regression gate for Goichi |
+| [goichi-bench](https://github.com/goichi-dev/goichi-bench) | REST benchmark against fiber, gin, echo, chi and atreugo, goichi-rs against axum, and the regression gate for Goichi |
 | [thai-lunar](https://github.com/goichi-dev/thai-lunar) | Thai lunar calendar (ปฏิทินจันทรคติไทย) for Go: Gregorian to ข้างขึ้น/ข้างแรม and back, Buddhist holy days, no dependencies |
 | [goichi-rs](https://github.com/goichi-dev/goichi-rs) | Experimental: Goichi's ideas in Rust, on hyper and tokio |
 
@@ -42,7 +42,8 @@ func main() {
 
 On the latest [goichi-bench](https://github.com/goichi-dev/goichi-bench) run,
 Goichi v0.6.0 came third of six frameworks. It is 35–66% faster than gin, echo
-and chi, and up to 15% slower than fiber. The benchmark explains how it
+and chi, and up to 15% slower than fiber. On the same routes goichi-rs is level
+with axum, ahead on some routes and behind on one. The benchmark explains how it
 measures, how much of the result is noise, and how to reproduce it.
 
 Everything here is MIT licensed. Goichi is at `v0.x`, so its API may still
