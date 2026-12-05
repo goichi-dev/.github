@@ -42,7 +42,9 @@ func main() {
 
 On the latest [goichi-bench](https://github.com/goichi-dev/goichi-bench) run,
 Goichi v0.6.0 came third of six frameworks. It is 35–66% faster than gin, echo
-and chi, and up to 15% slower than fiber. On the same routes goichi-rs is level
+and chi, and up to 15% slower than fiber, a gap that comes from its safe
+defaults (server timeouts and security headers) rather than its router. On the
+same routes goichi-rs is level
 with axum, ahead on some routes and behind on one. The benchmark explains how it
 measures, how much of the result is noise, and how to reproduce it.
 
