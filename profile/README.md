@@ -3,6 +3,23 @@
 Open-source Go libraries, built around **Goichi**: a multi-protocol web API
 framework. An experimental Rust counterpart is in the works.
 
+## What we hold to
+
+**Fast and safe, and never one at the silent expense of the other.**
+
+- **Safe by default.** The zero value of every option is the safe one. Turning a
+  protection off is possible, and has to be written down in your code.
+- **When speed and safety conflict, safety is the default and we publish what it
+  costs.** Goichi spends about 1 µs more CPU than fiber on the simplest route,
+  for server timeouts and security headers. They stay on.
+- **Speed is measured, not claimed.** Benchmarks are public and reproducible, and
+  show where we lose.
+- **We attack our own code.** [goichi-probes](https://github.com/goichi-dev/goichi-probes)
+  tries request smuggling, path traversal, forged headers and fuzzed input
+  against Goichi every night.
+- **Holes are disclosed.** A vulnerability in a released version gets a fix and a
+  public advisory.
+
 ## Goichi
 
 One Goichi application serves REST, WebSocket, GraphQL, gRPC/ConnectRPC, MQTT
@@ -34,19 +51,23 @@ func main() {
 |---|---|
 | [goichi](https://github.com/goichi-dev/goichi) | The framework |
 | [goichi-examples](https://github.com/goichi-dev/goichi-examples) | Runnable examples, one per protocol, plus every protocol on one port |
-| [goichi-bench](https://github.com/goichi-dev/goichi-bench) | REST benchmark against fiber, gin, echo, chi and atreugo, goichi-rs against axum, and the regression gate for Goichi |
+| [goichi-bench](https://github.com/goichi-dev/goichi-bench) | REST benchmark against fiber, atreugo, gin and Laravel for Go, goichi-rs against axum and actix-web, and the regression gate for Goichi |
+| [goichi-probes](https://github.com/goichi-dev/goichi-probes) | Attacks on Goichi from the outside: request smuggling, path traversal, forged headers, races and fuzzing, run every night against `master` |
 | [thai-lunar](https://github.com/goichi-dev/thai-lunar) | Thai lunar calendar (ปฏิทินจันทรคติไทย) for Go: Gregorian to ข้างขึ้น/ข้างแรม and back, Buddhist holy days, no dependencies |
 | [goichi-rs](https://github.com/goichi-dev/goichi-rs) | Experimental: Goichi's ideas in Rust, on hyper and tokio |
 
 ## Performance
 
 On the latest [goichi-bench](https://github.com/goichi-dev/goichi-bench) run,
-Goichi v0.6.0 came third of six frameworks. It is 35–66% faster than gin, echo
-and chi, and up to 15% slower than fiber, a gap that comes from its safe
-defaults (server timeouts and security headers) rather than its router. On the
-same routes goichi-rs is level
-with axum, ahead on some routes and behind on one. The benchmark explains how it
-measures, how much of the result is noise, and how to reproduce it.
+Goichi served the most requests per second of atreugo, fiber, Goichi, gin and
+Laravel for Go on all six scenarios: level with fiber on two, about 5–14% ahead on the
+rest, and 58–73% ahead of gin. Measured as server CPU per request it still costs
+about 1 µs more than fiber on the simplest route, the price of its safe defaults
+(server timeouts and security headers), not of its router. Later releases are
+checked against those tables and leave them standing. goichi-rs is close to
+axum, ahead in some rounds and behind in others, and behind actix-web. The
+benchmark explains how it measures, how much of the result is noise, and how to
+reproduce it.
 
 Everything here is MIT licensed. Goichi is at `v0.x`, so its API may still
 change between minor versions.
