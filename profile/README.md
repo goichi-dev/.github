@@ -25,7 +25,9 @@ framework. An experimental Rust counterpart is in the works.
 One Goichi application serves REST, WebSocket, GraphQL, gRPC/ConnectRPC, MQTT
 and MCP, all sharing one router, one middleware chain and one authentication
 model. It also includes a reverse proxy with load balancing, health checks,
-WebSocket passthrough and a layer-4 TCP proxy.
+WebSocket passthrough and a layer-4 TCP proxy, HTTPS certificates from Let's
+Encrypt, and what an app needs to run as several instances: pub/sub, sessions,
+rate limits, cached responses and idempotency keys shared through Redis.
 
 ```sh
 go get github.com/goichi-dev/goichi@latest
