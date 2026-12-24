@@ -53,6 +53,7 @@ func main() {
 |---|---|
 | [goichi](https://github.com/goichi-dev/goichi) | The framework |
 | [goichi-examples](https://github.com/goichi-dev/goichi-examples) | Runnable examples, one per protocol, plus every protocol on one port |
+| [skills](https://github.com/goichi-dev/skills) | Agent skills for writing Goichi apps with Claude Code or Codex, every example compiled in CI |
 | [goichi-bench](https://github.com/goichi-dev/goichi-bench) | REST benchmark against fiber, atreugo, gin and Laravel for Go, goichi-rs against axum and actix-web, and the regression gate for Goichi |
 | [goichi-probes](https://github.com/goichi-dev/goichi-probes) | Attacks on Goichi from the outside: request smuggling, path traversal, forged headers, races and fuzzing, run every night against `master` |
 | [thai-lunar](https://github.com/goichi-dev/thai-lunar) | Thai lunar calendar (ปฏิทินจันทรคติไทย) for Go: Gregorian to ข้างขึ้น/ข้างแรม and back, Buddhist holy days, no dependencies |
