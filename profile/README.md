@@ -40,7 +40,7 @@ import "github.com/goichi-dev/goichi"
 
 func main() {
 	app := goichi.New(goichi.Config{})
-	app.GET("/hello/:name", func(c *goichi.Context) error {
+	app.GET("/hello/:name", func(c goichi.Context) error {
 		return c.JSON(map[string]string{"hello": c.Param("name")})
 	})
 	app.Listen(":3000")
