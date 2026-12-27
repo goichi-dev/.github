@@ -11,14 +11,14 @@ framework. An experimental Rust counterpart is in the works.
   protection off is possible, and has to be written down in your code.
 - **When speed and safety conflict, safety is the default and we publish what it
   costs.** Goichi spends about 1 µs more CPU than fiber on the simplest route,
-  for server timeouts and security headers. They stay on.
+  for server timeouts and security headers. They stay on until you say otherwise.
 - **Speed is measured, not claimed.** Benchmarks are public and reproducible, and
   show where we lose.
 - **We attack our own code.** [goichi-probes](https://github.com/goichi-dev/goichi-probes)
   tries request smuggling, path traversal, forged headers and fuzzed input
   against Goichi every night.
-- **Holes are disclosed.** A vulnerability in a released version gets a fix and a
-  public advisory.
+- **Holes are disclosed.** A vulnerability in a released version gets a fix and an
+  entry under Security in the changelog, with the versions it affects.
 
 ## Goichi
 
@@ -52,6 +52,7 @@ func main() {
 | repository | what it is |
 |---|---|
 | [goichi](https://github.com/goichi-dev/goichi) | The framework |
+| [goichi-orm](https://github.com/goichi-dev/goichi-orm) | SQL for Postgres, MySQL, MariaDB, SQLite and Cloudflare D1: typed queries with `db.From[T]()`, SQL text that has to be a constant, no dependencies |
 | [goichi-examples](https://github.com/goichi-dev/goichi-examples) | Runnable examples, one per protocol, plus every protocol on one port |
 | [skills](https://github.com/goichi-dev/skills) | Agent skills for writing Goichi apps with Claude Code or Codex, every example compiled in CI |
 | [goichi-bench](https://github.com/goichi-dev/goichi-bench) | REST benchmark against fiber, atreugo, gin and Laravel for Go, goichi-rs against axum and actix-web, and the regression gate for Goichi |
