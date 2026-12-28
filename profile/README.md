@@ -1,7 +1,7 @@
 # goichi-dev
 
 Open-source Go libraries, built around **Goichi**: a multi-protocol web API
-framework. An experimental Rust counterpart is in the works.
+framework. An experimental Rust counterpart, goichi-rs, is on crates.io.
 
 ## What we hold to
 
@@ -59,7 +59,7 @@ func main() {
 | [goichi-bench](https://github.com/goichi-dev/goichi-bench) | REST benchmark against fiber, atreugo, gin and Laravel for Go, goichi-rs against axum and actix-web, and the regression gate for Goichi |
 | [goichi-probes](https://github.com/goichi-dev/goichi-probes) | Attacks on Goichi from the outside: request smuggling, path traversal, forged headers, races and fuzzing, run every night against `master` |
 | [thai-lunar](https://github.com/goichi-dev/thai-lunar) | Thai lunar calendar (ปฏิทินจันทรคติไทย) for Go: Gregorian to ข้างขึ้น/ข้างแรม and back, Buddhist holy days, no dependencies |
-| [goichi-rs](https://github.com/goichi-dev/goichi-rs) | Experimental: Goichi's ideas in Rust, on hyper and tokio |
+| [goichi-rs](https://github.com/goichi-dev/goichi-rs) | Experimental: Goichi's ideas in Rust, on hyper and tokio or as a Cloudflare Worker |
 
 ## Performance
 
