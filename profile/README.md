@@ -27,9 +27,8 @@ and MCP, all sharing one router, one middleware chain and one authentication
 model. It also includes a reverse proxy with load balancing, health checks,
 WebSocket passthrough and a layer-4 TCP proxy, HTTPS certificates from Let's
 Encrypt, and what an app needs to run as several instances: pub/sub, sessions,
-rate limits, cached responses and idempotency keys shared through Redis. The
-routes of a REST app can also run as a Cloudflare Worker; for a new Worker, look at
-[goichi-rs](https://github.com/goichi-dev/goichi-rs) first, which needs far less CPU there.
+rate limits, cached responses and idempotency keys shared through Redis. It
+sends Web Push notifications to browsers with no service in between.
 
 ```sh
 go get github.com/goichi-dev/goichi@latest
@@ -48,6 +47,26 @@ func main() {
 	app.Listen(":3000")
 }
 ```
+
+## On Cloudflare Workers
+
+The same routes and middleware run as a Cloudflare Worker, in Go and in Rust, with
+what an app needs around them:
+
+| | |
+|---|---|
+| D1 | queries into your own types; the text of a query is a constant, so no input becomes SQL |
+| R2 | store files and send them, with uploaded HTML kept from running on your site |
+| Queues and cron | work after the answer and on a schedule, each message tried again on its own |
+| Durable Objects | WebSockets that sleep between messages, sent to by user or by role |
+| Web Push | notifications while no page is open |
+| Rate limits, static files, calls to other servers | with the bindings of Cloudflare, and only the hosts you name |
+
+For a new Worker look at [goichi-rs](https://github.com/goichi-dev/goichi-rs) first: a small
+JSON API with two D1 queries took 2 ms of CPU for the median request there, and the free
+plan allows 10. A Go program takes more than that to start. The
+[shop example](https://github.com/goichi-dev/goichi-examples#shop-goichi-rs-on-cloudflare)
+puts them together and runs on your machine without an account.
 
 ## Repositories
 
