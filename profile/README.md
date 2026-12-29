@@ -28,7 +28,7 @@ model. It also includes a reverse proxy with load balancing, health checks,
 WebSocket passthrough and a layer-4 TCP proxy, HTTPS certificates from Let's
 Encrypt, and what an app needs to run as several instances: pub/sub, sessions,
 rate limits, cached responses and idempotency keys shared through Redis. It
-sends Web Push notifications to browsers with no service in between.
+also sends Web Push notifications, straight to the push service of each browser.
 
 ```sh
 go get github.com/goichi-dev/goichi@latest
