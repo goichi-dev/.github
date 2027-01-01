@@ -86,12 +86,12 @@ puts them together and runs on your machine without an account.
 
 On the latest [goichi-bench](https://github.com/goichi-dev/goichi-bench) run,
 Goichi served the most requests per second of atreugo, fiber, Goichi, gin and
-Laravel for Go on all six scenarios: level with fiber on two, about 5–14% ahead on the
-rest, and 58–73% ahead of gin. Measured as server CPU per request it still costs
+Laravel for Go on all six scenarios: level with atreugo on two, 2–10% ahead of fiber,
+and 58–79% ahead of gin. Measured as server CPU per request it still costs
 about 1 µs more than fiber on the simplest route, the price of its safe defaults
-(server timeouts and security headers), not of its router. Later releases are
-checked against those tables and leave them standing. goichi-rs is close to
-axum, ahead in some rounds and behind in others, and behind actix-web. The
+(server timeouts and security headers), not of its router, and 2–14% less on the
+other five. goichi-rs is close to
+axum, ahead on two scenarios and a few percent behind on four, and behind actix-web. The
 benchmark explains how it measures, how much of the result is noise, and how to
 reproduce it.
 
